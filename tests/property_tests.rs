@@ -88,10 +88,10 @@ proptest! {
 
         for i in 0..trials {
             let seed = seed_base * 10000 + i;
-            if let Ok(assignments) = generate_assignments(&participants, &history, &strategy, Some(seed)) {
-                if assignments.iter().any(|a| a.giver == "A" && a.receiver == "B") {
-                    repeat_count += 1;
-                }
+            if let Ok(assignments) = generate_assignments(&participants, &history, &strategy, Some(seed))
+                && assignments.iter().any(|a| a.giver == "A" && a.receiver == "B")
+            {
+                repeat_count += 1;
             }
         }
 

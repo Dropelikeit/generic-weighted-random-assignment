@@ -486,10 +486,10 @@ mod tests {
         for seed in 0..trials {
             let result =
                 generate_assignments(&participants, &history, &strategy, Some(seed)).unwrap();
-            if let Some(a_assignment) = result.iter().find(|a| a.giver == "A") {
-                if a_assignment.receiver == "B" {
-                    ab_count += 1;
-                }
+            if let Some(a_assignment) = result.iter().find(|a| a.giver == "A")
+                && a_assignment.receiver == "B"
+            {
+                ab_count += 1;
             }
         }
 

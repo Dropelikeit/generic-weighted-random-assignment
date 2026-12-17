@@ -1,6 +1,6 @@
 //! Logging and tracing setup.
 
-use tracing_subscriber::{fmt, EnvFilter};
+use tracing_subscriber::{EnvFilter, fmt};
 
 /// Initializes the tracing/logging subsystem.
 ///

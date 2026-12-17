@@ -13,7 +13,7 @@
 
 use std::collections::HashSet;
 
-use crate::core::algorithm::{generate_assignments, AlgorithmError};
+use crate::core::algorithm::{AlgorithmError, generate_assignments};
 use crate::core::models::{AssignmentConfig, AssignmentResult};
 
 /// Errors that can occur in the engine layer.

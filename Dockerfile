@@ -1,5 +1,5 @@
 # Stage 1: Build
-FROM rust:1.83-slim AS builder
+FROM rust:1.100-slim-trixie AS builder
 
 WORKDIR /app
 
@@ -37,7 +37,7 @@ RUN touch src/lib.rs src/api/main.rs src/cli/main.rs
 RUN cargo build --release --bin wra-api --bin wra
 
 # Stage 2: Runtime
-FROM debian:bookworm-slim AS runtime
+FROM debian:trixie-slim AS runtime
 
 # ca-certificates: HTTPS support; curl: required by docker-compose healthcheck
 # (see docker-compose.yml: curl -f http://localhost:8080/health).
